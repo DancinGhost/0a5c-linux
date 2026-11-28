@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+option('tod', type: 'boolean', value: false, description: 'Build libfprint-2-tod-1 plugin module')
+option('tests', type: 'boolean', value: true, description: 'Build unit and integration tests')

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Broadcom BCM5880 / ControlVault Fingerprint Swipe Sensor (0a5c:5800, 0a5c:5801, 0a5c:5802)
+# Disable USB autosuspend on the USH device and mark interface 0 for libfprint-2
+# without interfering with CCID smartcard interfaces handled by pcscd.
+
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="0a5c", ATTR{idProduct}=="5800", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="0a5c", ATTR{idProduct}=="5801", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="0a5c", ATTR{idProduct}=="5802", TEST=="power/control", ATTR{power/control}="on"
+
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5c", ATTRS{idProduct}=="5800", ENV{bInterfaceNumber}=="00", ENV{LIBFPRINT_DRIVER}="bcm5880"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5c", ATTRS{idProduct}=="5801", ENV{bInterfaceNumber}=="00", ENV{LIBFPRINT_DRIVER}="bcm5880"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5c", ATTRS{idProduct}=="5802", ENV{bInterfaceNumber}=="00", ENV{LIBFPRINT_DRIVER}="bcm5880"
